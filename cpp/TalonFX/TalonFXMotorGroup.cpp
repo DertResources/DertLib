@@ -18,6 +18,7 @@ TalonFXMotorGroup::TalonFXMotorGroup(std::initializer_list<std::variant<
         >>
          createInfos)
 {
+    SCOPE_TRACE("TalonFXMotorGroup::TalonFXMotorGroup");
     allTalonFXMotorGroups.push_back(this);
 
     
@@ -44,6 +45,7 @@ TalonFXMotorGroup::TalonFXMotorGroup(std::initializer_list<std::variant<
 /** Stop all motors */
 void TalonFXMotorGroup::Stop()
 {
+    SCOPE_TRACE("TalonFXMotorGroup::Stop");
     for(auto& motor : motorSet)
         std::visit([](auto& obj){obj.StopMotor();}, *motor );
 }
@@ -54,6 +56,7 @@ void TalonFXMotorGroup::Stop()
  */
 void TalonFXMotorGroup::SetBrakeModeWhenIdle(bool isBrakeMode)
 {
+    SCOPE_TRACE("TalonFXMotorGroup::SetBrakeModeWhenIdle");
     for(auto& motor : motorSet)
         std::visit([&](auto& obj){obj.SetBrakeMode(isBrakeMode);}, *motor );
 }
@@ -64,6 +67,7 @@ void TalonFXMotorGroup::SetBrakeModeWhenIdle(bool isBrakeMode)
 template <ControlTypeClass T>
 void TalonFXMotorGroup::AddCallbacks(T& motor)
 {
+    SCOPE_TRACE("TalonFXMotorGroup::AddCallbacks");
     if(motor.IsAngularPositionRequested())
         positionCallbacks.push_back(std::bind(&T::SendPositionToSLCallback, &motor));
     if(motor.IsAngularVelocityRequested())
@@ -75,6 +79,7 @@ void TalonFXMotorGroup::AddCallbacks(T& motor)
 /** Pull positions and velocities from motor controllers and push them into simulink */
 void TalonFXMotorGroup::SendSensorDataToSL()
 {
+    SCOPE_TRACE("TalonFXMotorGroup::SendSensorDataToSL");
     SendVelocityValuesToSL();
     SendPositionValuesToSL();
 }
@@ -82,6 +87,7 @@ void TalonFXMotorGroup::SendSensorDataToSL()
 /** Pull commanded duty cycles from simulink outputs and push them to motor controllers */
 void TalonFXMotorGroup::FetchMotorCommandsFromSL()
 {
+    SCOPE_TRACE("TalonFXMotorGroup::FetchMotorCommandsFromSL");
     for(auto func : ControlCallbacks)
         func();
 }
@@ -89,6 +95,7 @@ void TalonFXMotorGroup::FetchMotorCommandsFromSL()
 /** Pull motor angular velocities from motor controllers and push them into simulink */
 void TalonFXMotorGroup::SendVelocityValuesToSL()
 {
+    SCOPE_TRACE("TalonFXMotorGroup::SendVelocityValuesToSL");
     for(auto func : velocityCallbacks)
         func();
 }
@@ -96,6 +103,7 @@ void TalonFXMotorGroup::SendVelocityValuesToSL()
 /** Pull motor angular positions from motor controllers and push them into simulink */
 void TalonFXMotorGroup::SendPositionValuesToSL()
 {
+    SCOPE_TRACE("TalonFXMotorGroup::SendPositionValuesToSL");
     for(auto func : positionCallbacks)
         func();
 }
@@ -103,6 +111,7 @@ void TalonFXMotorGroup::SendPositionValuesToSL()
 /** Update the warnings of CAN connections */
 void TalonFXMotorGroup::UpdateMotorCANConnectionAlerts()
 {
+    SCOPE_TRACE("TalonFXMotorGroup::UpdateMotorCANConnectionAlerts");
     for(auto& motor : motorSet)
         std::visit([](auto& obj){obj.UpdateCANConnectionAlert();}, *motor );
 }

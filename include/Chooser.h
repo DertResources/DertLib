@@ -7,8 +7,9 @@
 #include <functional>
 
 // Frc
-#include <frc/smartdashboard/SendableChooser.h>
-#include <frc/smartdashboard/SmartDashboard.h>
+#include <wpi/tunables/Selectable.hpp>
+#include <wpi/tunables/TunableTable.hpp>
+#include "DertLib/include/DertlibDebugTracer.h"
 
 namespace dlib {
 
@@ -57,8 +58,9 @@ private:
     void InitChooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap);
 
     /** WPILib Chooser Object */
-    frc::SendableChooser<std::string> m_chooser;
-    
+    wpi::tunables::Selectable<std::string> m_chooser;
+    wpi::tunables::TunableTable tunable_table;
+
     /** The map of string keys and integer value pairs */
     std::vector<std::pair<std::string, int>> chooserMap;
 

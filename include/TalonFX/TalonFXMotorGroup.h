@@ -10,6 +10,7 @@
 #include <type_traits>
 // Local
 #include "../../include/TalonFX/TalonFXControlTypes.h"
+#include "DertLib/include/DertlibDebugTracer.h"
 
 // Ctre
 #include <ctre/phoenix6/TalonFX.hpp>

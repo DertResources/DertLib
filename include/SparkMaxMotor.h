@@ -5,7 +5,8 @@
 #include <cstdint>
 
 // Frc
-#include <frc/Alert.h>
+#include <wpi/util/Alert.hpp>
+#include <wpi/hardware/bus/CANPort.hpp>
 
 // Rev
 #include <rev/SparkMax.h>
@@ -13,13 +14,16 @@
 #include <rev/SparkRelativeEncoder.h>
 #include <rev/SparkBase.h>
 
+#include "DertLib/include/DertlibDebugTracer.h"
+
 namespace dlib {
     
 /** Create info for SparkMax motor */
 struct SparkMaxMotorCreateInfo
 {
     // Motor Properties
-    int canID = -1;
+    wpi::CANPort CANPort = wpi::CANPort::CAN_S0;
+    int deviceID = 0;
     std::string displayName;
     bool isReversed = false;
     uint8_t smartCurrentLimit = 15;
@@ -33,43 +37,45 @@ struct SparkMaxMotorCreateInfo
 
     static SparkMaxMotorCreateInfo getDefaultCreateInfo();
 
-    /** Modify Create Info @param __IN__canID New CAN ID value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetCanID(int __IN__canID);
+    /** Modify Create Info @param _IN_CANPort New CAN port value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetCANPort(wpi::CANPort _IN_CANPort);
+
+    /** Modify Create Info @param _IN_deviceID New device ID value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetDeviceID(int _IN_deviceID);
+
+    /** Modify Create Info @param _IN_isReversed New motor reversal value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetIsReversed(bool _IN_isReversed);
+    
+
+    /** Modify Create Info @param _IN_smartCurrentLimit New smart current limit value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetSmartCurrentLimit(uint8_t _IN_smartCurrentLimit);
+
+
+    /** Modify Create Info @param _IN_secondaryCurrentLimit New secondary current limit value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetSecondaryCurrentLimit(double _IN_secondaryCurrentLimit);
+
+
+    /** Modify Create Info @param _IN_openLoopRampRate New open loop ramp rate value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetOpenLoopRampRate(double _IN_openLoopRampRate);
+  
+
+    /** Modify Create Info @param _IN_dutyCycleCallback New dutycycle callback pointer @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetDutyCycleCallback(double* _IN_dutyCycleCallback);
+  
+    
+    /** Modify Create Info @param _IN_velocityCallback New angular velocity callback pointer @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetVelocityCallback(double* _IN_velocityCallback);
+  
+    
+    /** Modify Create Info @param _IN_positionCallback New angular position callback pointer @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetPositionCallback(double* _IN_positionCallback);
    
     
-    /** Modify Create Info @param __IN__isReversed New motor reversal value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetIsReversed(bool __IN__isReversed);
-    
+    /** Modify Create Info @param _IN_motorType New motor type value @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetMotorType(rev::spark::SparkMax::MotorType _IN_motorType);
 
-    /** Modify Create Info @param __IN__smartCurrentLimit New smart current limit value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetSmartCurrentLimit(uint8_t __IN__smartCurrentLimit);
-
-
-    /** Modify Create Info @param __IN__secondaryCurrentLimit New secondary current limit value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetSecondaryCurrentLimit(double __IN__secondaryCurrentLimit);
-
-
-    /** Modify Create Info @param __IN__openLoopRampRate New open loop ramp rate value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetOpenLoopRampRate(double __IN__openLoopRampRate);
-  
-
-    /** Modify Create Info @param __IN__dutyCycleCallback New dutycycle callback pointer @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetDutyCycleCallback(double* __IN__dutyCycleCallback);
-  
-    
-    /** Modify Create Info @param __IN__velocityCallback New angular velocity callback pointer @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetVelocityCallback(double* __IN__velocityCallback);
-  
-    
-    /** Modify Create Info @param __IN__positionCallback New angular position callback pointer @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetPositionCallback(double* __IN__positionCallback);
-   
-    
-    /** Modify Create Info @param __IN__motorType New motor type value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetMotorType(rev::spark::SparkMax::MotorType __IN__motorType);
-
-    /** Modify Create Info @param __IN__displayName New name of motor for alerts @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetDisplayName(std::string __IN__displayName);
+    /** Modify Create Info @param _IN_displayName New name of motor for alerts @return Modified copy of create info*/
+    SparkMaxMotorCreateInfo SetDisplayName(std::string _IN_displayName);
 
 
     
@@ -127,7 +133,7 @@ private:
     std::optional<rev::spark::SparkRelativeEncoder> sparkRelEncoder;
 
     /** CAN connection warning */
-    frc::Alert disconectedCANAlert;
+    wpi::util::Alert disconectedCANAlert;
     
     /** Group name for all SparkMax CAN Alerts */
     static constexpr std::string_view alertGroupName = "CAN Connection Alerts";

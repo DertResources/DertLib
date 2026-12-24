@@ -13,8 +13,9 @@ BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::BaseTalonFXMotor(CreateInfoC
 , ControlObj{std::forward<ObjArgs>(args)...}
 , talonController{savedCreateInfo.canID, savedCreateInfo.canbus}
 , talonConfigurator{talonController.GetConfigurator()}
-, disconnectedCANAlert{alertGroupName, savedCreateInfo.displayName, frc::Alert::AlertType::kWarning}
+, disconnectedCANAlert{alertGroupName, savedCreateInfo.displayName, wpi::util::Alert::Level::HIGH}
 {
+    SCOPE_TRACE("BaseTalonFXMotor::BaseTalonFXMotor");
     ctre::phoenix6::configs::TalonFXConfiguration CompleteConfig;
     // Initalize Connectivity Error to False
     disconnectedCANAlert.Set(false);
@@ -28,13 +29,13 @@ BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::BaseTalonFXMotor(CreateInfoC
 
     // Set Open Loop Ramp Period
     ctre::phoenix6::configs::OpenLoopRampsConfigs rampPeriodConfig;
-    units::time::second_t openLoopRampPeriod_time {savedCreateInfo.openLoopRampPeriod};
+    wpi::units::time::second_t openLoopRampPeriod_time {savedCreateInfo.openLoopRampPeriod};
     rampPeriodConfig.DutyCycleOpenLoopRampPeriod = openLoopRampPeriod_time;
     CompleteConfig.WithOpenLoopRamps(rampPeriodConfig);
 
     // Set Current Limiting Configuration
     ctre::phoenix6::configs::CurrentLimitsConfigs currentLimitsConfig;
-    units::current::ampere_t supplyCurrentLimit_amps {savedCreateInfo.supplyCurrentLimit};
+    wpi::units::current::ampere_t supplyCurrentLimit_amps {savedCreateInfo.supplyCurrentLimit};
     currentLimitsConfig.SupplyCurrentLimit = supplyCurrentLimit_amps;
     currentLimitsConfig.SupplyCurrentLimitEnable = true; 
     CompleteConfig.WithCurrentLimits(currentLimitsConfig);
@@ -46,6 +47,7 @@ BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::BaseTalonFXMotor(CreateInfoC
 template <class ControlObjClass, class CreateInfoClass>
 void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::SendPositionToSLCallback()
 {  
+    SCOPE_TRACE("BaseTalonFXMotor::SendPositionToSLCallback");
     if(!savedCreateInfo.positionCallback) return;
     *savedCreateInfo.positionCallback = talonController.GetPosition().GetValueAsDouble();
 }
@@ -54,6 +56,7 @@ void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::SendPositionToSLCallbac
 template <class ControlObjClass, class CreateInfoClass>
 void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::SendVelocityToSLCallback()
 {  
+    SCOPE_TRACE("BaseTalonFXMotor::SendVelocityToSLCallback");
     if(!savedCreateInfo.velocityCallback) return;
     *savedCreateInfo.velocityCallback = talonController.GetVelocity().GetValueAsDouble()*60;  // Multiply by 60 for Rev/Sec to Rev/Min
 }
@@ -61,30 +64,52 @@ void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::SendVelocityToSLCallbac
 template <class ControlObjClass, class CreateInfoClass>
 void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::ControlLoop()
 {
+    SCOPE_TRACE("BaseTalonFXMotor::ControlLoop");
     UpdateControl();
     talonController.SetControl(ControlObj);
 }
 
 /** Stop motor */
 template <class ControlObjClass, class CreateInfoClass>
-void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::StopMotor() { talonController.StopMotor(); }
+void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::StopMotor()
+{
+    SCOPE_TRACE("BaseTalonFXMotor::StopMotor");
+    talonController.StopMotor();
+}
 
 /** Is motor connected to CAN */
 template <class ControlObjClass, class CreateInfoClass>
-void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::UpdateCANConnectionAlert() { disconnectedCANAlert.Set(!talonController.IsConnected()); }
+void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::UpdateCANConnectionAlert()
+{ 
+    SCOPE_TRACE("BaseTalonFXMotor::UpdateCANConnectionAlert");
+    disconnectedCANAlert.Set(!talonController.IsConnected()); 
+}
 
 template <class ControlObjClass, class CreateInfoClass>
-bool BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::IsAngularPositionRequested() { return savedCreateInfo.positionCallback != nullptr; }
+bool BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::IsAngularPositionRequested()
+{ 
+    SCOPE_TRACE("BaseTalonFXMotor::IsAngularPositionRequested");
+    return savedCreateInfo.positionCallback != nullptr; 
+}
 
 template <class ControlObjClass, class CreateInfoClass>
-bool BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::IsAngularVelocityRequested() { return savedCreateInfo.velocityCallback != nullptr; }
+bool BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::IsAngularVelocityRequested()
+{ 
+    SCOPE_TRACE("BaseTalonFXMotor::IsAngularVelocityRequested");
+    return savedCreateInfo.velocityCallback != nullptr; 
+}
 
 template <class ControlObjClass, class CreateInfoClass>
-bool BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::HasControlLoop() {return activeControlLoop;}
+bool BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::HasControlLoop()
+{
+    SCOPE_TRACE("BaseTalonFXMotor::HasControlLoop");
+    return activeControlLoop;
+}
 
 template <class ControlObjClass, class CreateInfoClass>
 void BaseTalonFXMotor<ControlObjClass, CreateInfoClass>::SetBrakeMode(bool isBrakeMode)
 {
+    SCOPE_TRACE("BaseTalonFXMotor::SetBrakeMode");
     if constexpr (requires { std::declval<ControlObjClass>().WithOverrideBrakeDurNeutral(isBrakeMode); })
     {
         ControlObj.WithOverrideBrakeDurNeutral(isBrakeMode);

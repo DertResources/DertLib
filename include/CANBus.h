@@ -6,6 +6,8 @@
 // Ctre
 #include <ctre/phoenix6/CANBus.hpp>
 
+#include "DertLib/include/DertlibDebugTracer.h"
+
 namespace dlib
 {
 

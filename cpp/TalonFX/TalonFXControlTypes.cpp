@@ -8,11 +8,13 @@ namespace dlib::TalonFX
 DutyCycleControl::DutyCycleControl(TalonFX::DutyCycleCreateInfo createInfo)
 : BaseTalonFXMotor(createInfo, 0)
 {
+    SCOPE_TRACE("DutyCycleControl::DutyCycleControl");
     ControlObj.WithEnableFOC(createInfo.enableFOC);
 }
 
 void DutyCycleControl::UpdateControl()
 {
+    SCOPE_TRACE("DutyCycleControl::UpdateControl");
     ControlObj.WithOutput(*savedCreateInfo.dutyCycleCallback);
 }
 
@@ -25,6 +27,7 @@ VelocityControl::VelocityControl(TalonFX::VelocityCreateInfo createInfo)
              savedCreateInfo.selectedSlot,
              ControlObj)
 {
+    SCOPE_TRACE("VelocityControl::VelocityControl");
     isFFEnabled = savedCreateInfo.FF != nullptr;
     ControlObj.WithEnableFOC(savedCreateInfo.enableFOC);
     ControlObj.WithAcceleration(savedCreateInfo.acceleration);
@@ -38,6 +41,7 @@ VelocityControl::VelocityControl(TalonFX::VelocityCreateInfo createInfo)
 
 void VelocityControl::UpdateControl()
 {
+    SCOPE_TRACE("VelocityControl::UpdateControl");
     PollPidUpdate();
     
     if(isFFEnabled) ControlObj.WithFeedForward(*savedCreateInfo.FF);   
@@ -50,10 +54,14 @@ void VelocityControl::UpdateControl()
 FollowerControl::FollowerControl(TalonFX::FollowerCreateInfo createInfo)
 : BaseTalonFXMotor(createInfo, createInfo.leaderID)
 {
+    SCOPE_TRACE("FollowerControl::FollowerControl");
     activeControlLoop = false;
     ControlObj.WithUpdateFreqHz(savedCreateInfo.updateFrequency);
 }
 // no op
-void FollowerControl::UpdateControl() {}
+void FollowerControl::UpdateControl()
+{
+    SCOPE_TRACE("FollowerControl::UpdateControl");
+}
 
 }; //namespace dlib::TalonFX

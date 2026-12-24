@@ -1,7 +1,9 @@
 #pragma once
 
 // Frc
-#include <frc/smartdashboard/SmartDashboard.h>
+#include <wpi/smartdashboard/SmartDashboard.hpp>
+
+#include "DertLib/include/DertlibDebugTracer.h"
 
 namespace dlib {
 
@@ -17,7 +19,7 @@ public:
     typename std::enable_if<std::is_arithmetic<T>::value>::type
     static DebugPrintNumber(std::string_view keyName, T value)
     {
-        frc::SmartDashboard::PutString(keyName, std::to_string(value));
+        wpi::SmartDashboard::PutString(keyName, std::to_string(value));
     }
 
     template<typename T>
@@ -28,7 +30,7 @@ public:
         for(T element : vector)
             newVec.push_back(std::to_string(element));
 
-        frc::SmartDashboard::PutStringArray(keyName, std::span<const std::string>(newVec.data(), newVec.size()));
+        wpi::SmartDashboard::PutStringArray(keyName, std::span<const std::string>(newVec.data(), newVec.size()));
     }
 };
 

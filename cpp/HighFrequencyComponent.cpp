@@ -8,5 +8,6 @@ std::vector<dlib::HighFrequencyComponent*> dlib::HighFrequencyComponent::allCrea
  */
 dlib::HighFrequencyComponent::HighFrequencyComponent()
 {
+    SCOPE_TRACE("HighFrequencyComponent::HighFrequencyComponent");
     allCreatedHighFrequencyComponents.push_back(this);
 }

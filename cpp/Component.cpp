@@ -8,5 +8,6 @@ std::vector<dlib::Component*> dlib::Component::allCreatedComponents;
  */
 dlib::Component::Component()
 {
+    SCOPE_TRACE("Component::Component");
     allCreatedComponents.push_back(this);
 }   

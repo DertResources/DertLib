@@ -10,7 +10,9 @@
 #include <cstdint>
 
 // Frc
-#include <frc/Alert.h>
+#include <wpi/util/Alert.hpp>
+#include <wpi/units/time.hpp>
+#include <wpi/units/current.hpp>
 
 // Ctre
 #include <ctre/phoenix6/TalonFX.hpp>
@@ -22,6 +24,7 @@
 
 // Local
 #include "../../include/TalonFX/TalonFXCreateInfo.h"
+#include "DertLib/include/DertlibDebugTracer.h"
 
 namespace dlib::TalonFX
 {
@@ -71,11 +74,11 @@ protected:
     ctre::phoenix6::configs::TalonFXConfigurator& talonConfigurator;
     bool activeControlLoop = true;
 private:
-/** CAN connection warning */
-frc::Alert disconnectedCANAlert;
+    /** CAN connection warning */
+    wpi::util::Alert disconnectedCANAlert;
 
-/** Group name for all TalonFX CAN Alerts */
-static constexpr std::string_view alertGroupName = "CAN Connection Alerts";
+    /** Group name for all TalonFX CAN Alerts */
+    static constexpr std::string_view alertGroupName = "CAN Connection Alerts";
 
 };
 

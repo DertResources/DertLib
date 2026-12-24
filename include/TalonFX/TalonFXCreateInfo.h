@@ -4,14 +4,15 @@
 #include <string>
 #include <variant>
 #include "ctre/phoenix6/CANBus.hpp"
-#include <units/frequency.h>
-#include <units/angular_acceleration.h>
+#include <wpi/units/frequency.hpp>
+#include <wpi/units/angular_acceleration.hpp>
 #include "../../include/TalonFX/TalonFXPidHandler.h"
+#include "DertLib/include/DertlibDebugTracer.h"
 
 namespace dlib::TalonFX
 {
-using AngularAccel = units::angular_acceleration::turns_per_second_squared_t;
-using Hz = units::frequency::hertz_t;
+using AngularAccel = wpi::units::angular_acceleration::turns_per_second_squared_t;
+using Hz = wpi::units::frequency::hertz_t;
 
 /** TalonFX supported motor types enum */
 enum MotorType

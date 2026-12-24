@@ -9,8 +9,9 @@
 #include "ctre/phoenix6/configs/Slot0Configs.hpp"
 #include "ctre/phoenix6/configs/Slot1Configs.hpp"
 #include "ctre/phoenix6/configs/Slot2Configs.hpp"
-#include "fmt/core.h"
-#include "fmt/base.h"
+
+#include "DertLib/include/DertlibDebugTracer.h"
+
 #include <functional>
 
 namespace dlib::TalonFX {

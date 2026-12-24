@@ -8,6 +8,7 @@
 
 // Local
 #include "../include/SparkMaxMotor.h"
+#include "DertLib/include/DertlibDebugTracer.h"
 
 // Rev
 #include <rev/SparkMax.h>

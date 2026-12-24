@@ -5,6 +5,8 @@
 #include <vector>
 #include <iostream>
 
+#include "DertLib/include/DertlibDebugTracer.h"
+
 namespace dlib {
 
 /**

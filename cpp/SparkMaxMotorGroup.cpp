@@ -7,6 +7,7 @@ std::vector<dlib::SparkMaxMotorGroup*> dlib::SparkMaxMotorGroup::allSparkMaxMoto
  */
 dlib::SparkMaxMotorGroup::SparkMaxMotorGroup(std::initializer_list<SparkMaxMotorCreateInfo> createInfos)
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::SparkMaxMotorGroup");
     allSparkMaxMotorGroups.push_back(this);
 
     for(auto createInfo : createInfos)
@@ -19,6 +20,7 @@ dlib::SparkMaxMotorGroup::SparkMaxMotorGroup(std::initializer_list<SparkMaxMotor
 /** Stop all motors */
 void dlib::SparkMaxMotorGroup::Stop()
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::Stop");
     for(auto& motor : motorSet)
         motor->StopMotor();
 }
@@ -28,6 +30,7 @@ void dlib::SparkMaxMotorGroup::Stop()
  */
 void dlib::SparkMaxMotorGroup::Set(double dutyCycle)
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::Set");
     for(auto& motor : motorSet)
         motor->SetDutyCycle(dutyCycle);
 }
@@ -38,6 +41,7 @@ void dlib::SparkMaxMotorGroup::Set(double dutyCycle)
  */
 void dlib::SparkMaxMotorGroup::SetBrakeModeWhenIdle(bool isBrakeMode)
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::SetBrakeModeWhenIdle");
     for(auto& motor : motorSet)
         motor->SetBrakeMode(isBrakeMode);
 }
@@ -47,6 +51,7 @@ void dlib::SparkMaxMotorGroup::SetBrakeModeWhenIdle(bool isBrakeMode)
  */
 void dlib::SparkMaxMotorGroup::AddCallbacks(SparkMaxMotor& motor)
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::AddCallbacks");
     if(motor.finalCreateInfo.dutyCycleCallback != nullptr)
         dutyCycleCallbacks.push_back(std::bind(&SparkMaxMotor::FetchDutyCycleFromSLCallback, &motor));
     if(motor.finalCreateInfo.positionCallback != nullptr)
@@ -60,6 +65,7 @@ void dlib::SparkMaxMotorGroup::AddCallbacks(SparkMaxMotor& motor)
 /** Pull positions and velocities from motor controllers and push them into simulink */
 void dlib::SparkMaxMotorGroup::SendSensorDataToSL()
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::SendSensorDataToSL");
     SendVelocityValuesToSL();
     SendPositionValuesToSL();
 }
@@ -67,6 +73,7 @@ void dlib::SparkMaxMotorGroup::SendSensorDataToSL()
 /** Pull commanded duty cycles from simulink outputs and push them to motor controllers */
 void dlib::SparkMaxMotorGroup::FetchMotorCommandsFromSL()
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::FetchMotorCommandsFromSL");
     for(auto func : dutyCycleCallbacks)
         func();
 }
@@ -74,6 +81,7 @@ void dlib::SparkMaxMotorGroup::FetchMotorCommandsFromSL()
 /** Pull motor angular velocities from motor controllers and push them into simulink */
 void dlib::SparkMaxMotorGroup::SendVelocityValuesToSL()
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::SendVelocityValuesToSL");
     for(auto func : velocityCallbacks)
         func();
 }
@@ -81,6 +89,7 @@ void dlib::SparkMaxMotorGroup::SendVelocityValuesToSL()
 /** Pull motor angular positions from motor controllers and push them into simulink */
 void dlib::SparkMaxMotorGroup::SendPositionValuesToSL()
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::SendPositionValuesToSL");
     for(auto func : positionCallbacks)
         func();
 }
@@ -88,6 +97,7 @@ void dlib::SparkMaxMotorGroup::SendPositionValuesToSL()
 /** Update the warnings of CAN connections */
 void dlib::SparkMaxMotorGroup::UpdateMotorCANConnectionAlerts()
 {
+    SCOPE_TRACE("SparkMaxMotorGroup::UpdateMotorCANConnectionAlerts");
     for(auto& motor : motorSet)
     {
         motor->UpdateCANConnectionAlert();

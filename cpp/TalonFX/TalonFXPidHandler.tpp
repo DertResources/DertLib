@@ -19,6 +19,7 @@ PidHandler<CtrlObj, ControlCreateInfo>::PidHandler(
         },_selectedSlot))
     ,m_ctrlObj(_obj)
 {
+    SCOPE_TRACE("PidHandler::PidHandler");
     for(SlotContainer<ControlCreateInfo> slot : slotConfigs)
     {
         // create slot configuration
@@ -53,8 +54,7 @@ PidHandler<CtrlObj, ControlCreateInfo>::PidHandler(
         int slotIdx = slot.slotIndex;
         if(slotIdx < 0 || slotIdx > 2)
         {
-            fmt::println(stderr, "DLIB::ERROR: TalonFX Pid slots must be [0,2], you entered {}", slotIdx);
-            continue;
+            THROW_ERROR("DLIB::ERROR: TalonFX Pid slots must be [0,2]");
         }
         SlotConfigurators.back().SlotNumber = slotIdx;
         talonConfigurator.Apply(SlotConfigurators.back());
@@ -64,6 +64,7 @@ PidHandler<CtrlObj, ControlCreateInfo>::PidHandler(
 template<PidControlType CtrlObj, class ControlCreateInfo>
 double PidHandler<CtrlObj, ControlCreateInfo>::resolveGain(std::variant<double, double*> gain)
     {
+        SCOPE_TRACE("PidHandler::resolveGain");
         return std::visit(overloads{
             [](double  gain){return gain;},
             [](double* gain){return *gain;},
@@ -75,6 +76,7 @@ double PidHandler<CtrlObj, ControlCreateInfo>::resolveGain(std::variant<double, 
 template<PidControlType CtrlObj, class ControlCreateInfo>
 void PidHandler<CtrlObj, ControlCreateInfo>::SetPGain(size_t configuratorIndex)
 {
+    SCOPE_TRACE("PidHandler::SetPGain");
     SlotConfigurators[configuratorIndex]
         .WithKP(resolveGain(slotConfigs[configuratorIndex].P_Gain));
 }
@@ -82,6 +84,7 @@ void PidHandler<CtrlObj, ControlCreateInfo>::SetPGain(size_t configuratorIndex)
 template<PidControlType CtrlObj, class ControlCreateInfo>
 void PidHandler<CtrlObj, ControlCreateInfo>::SetIGain(size_t configuratorIndex)
 {
+    SCOPE_TRACE("PidHandler::SetIGain");
     SlotConfigurators[configuratorIndex]
         .WithKI(resolveGain(slotConfigs[configuratorIndex].I_Gain));
 }
@@ -89,6 +92,7 @@ void PidHandler<CtrlObj, ControlCreateInfo>::SetIGain(size_t configuratorIndex)
 template<PidControlType CtrlObj, class ControlCreateInfo>
 void PidHandler<CtrlObj, ControlCreateInfo>::SetDGain(size_t configuratorIndex)
 {
+    SCOPE_TRACE("PidHandler::SetDGain");
     SlotConfigurators[configuratorIndex]
         .WithKD(resolveGain(slotConfigs[configuratorIndex].D_Gain));
 }
@@ -96,6 +100,7 @@ void PidHandler<CtrlObj, ControlCreateInfo>::SetDGain(size_t configuratorIndex)
 template<PidControlType CtrlObj, class ControlCreateInfo>
 void PidHandler<CtrlObj, ControlCreateInfo>::PollPidUpdate()
 {
+    SCOPE_TRACE("PidHandler::PollPidUpdate");
     if(updatePidSlot)
         m_ctrlObj.WithSlot(static_cast<int>(*slotUpdatePtr));
 
@@ -116,6 +121,7 @@ void PidHandler<CtrlObj, ControlCreateInfo>::PollPidUpdate()
 template <class Derived>
 PidCreateInfo<Derived>::PidCreateInfo(const PidCreateInfo& other)
 {
+    SCOPE_TRACE("PidHandler::PidCreateInfo");
     slotList = other.slotList;
     selectedSlot = other.selectedSlot;
     Derived* selfPtr = static_cast<Derived*>(this);
@@ -126,7 +132,8 @@ PidCreateInfo<Derived>::PidCreateInfo(const PidCreateInfo& other)
 template <class Derived>
 PidCreateInfo<Derived>::PidCreateInfo(PidCreateInfo&& other) noexcept
 {
-    slotList = std::move(other.slotList);   // steals the vector, leaves other.slotList empty
+    SCOPE_TRACE("PidHandler::PidCreateInfo");
+    slotList = std::move(other.slotList);
     selectedSlot = std::move(other.selectedSlot);
     Derived* selfPtr = static_cast<Derived*>(this);
     for (SlotContainer<Derived>& S : slotList)
@@ -136,6 +143,7 @@ PidCreateInfo<Derived>::PidCreateInfo(PidCreateInfo&& other) noexcept
 template <class Derived>
 PidCreateInfo<Derived>& PidCreateInfo<Derived>::operator=(const PidCreateInfo& other)
 {
+    SCOPE_TRACE("PidHandler::operator=");
     if (this == &other) return *this;
     slotList = other.slotList;
     selectedSlot = other.selectedSlot;
@@ -148,6 +156,7 @@ PidCreateInfo<Derived>& PidCreateInfo<Derived>::operator=(const PidCreateInfo& o
 template <class Derived>
 PidCreateInfo<Derived>& PidCreateInfo<Derived>::operator=(PidCreateInfo&& other) noexcept
 {
+    SCOPE_TRACE("PidHandler::operator=");
     if (this == &other) return *this;
     slotList = std::move(other.slotList);
     selectedSlot = std::move(other.selectedSlot);

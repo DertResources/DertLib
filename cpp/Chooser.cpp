@@ -6,8 +6,11 @@
  * @param chooserMap Map of options in the chooser to the ints that are sent to simulink
  */
 dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap)
+: tunable_table{chooserName + "/"}
 {
+    SCOPE_TRACE("Chooser::Chooser");
     InitChooser(chooserName, chooserMap);
+    tunable_table.Publish(chooserName, m_chooser);
 }
 
 /**
@@ -17,7 +20,9 @@ dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::strin
  * @param simulinkPointer pointer to the simulink U port.
  */
 dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap, double* simulinkPointer)
+: tunable_table{chooserName + "/"}
 {
+    SCOPE_TRACE("Chooser::Chooser");
     InitChooser(chooserName, chooserMap);
     chooserSelectedKeyPointer = simulinkPointer;
 
@@ -26,6 +31,7 @@ dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::strin
             *chooserSelectedKeyPointer = GetSelectedKey(currentSelection);
         }
     );
+    tunable_table.Publish(chooserName, m_chooser);
 }
 
 /**
@@ -35,17 +41,17 @@ dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::strin
  */
 void dlib::Chooser::InitChooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap)
 {
+    SCOPE_TRACE("Chooser::InitChooser");
     this->chooserMap = chooserMap;
 
     if(chooserMap.size() == 0)
         throw std::runtime_error("Chooser Length must be greater than zero");
 
-    m_chooser.SetDefaultOption(chooserMap.at(0).first, chooserMap.at(0).first);
+    m_chooser.AddDefault(chooserMap.at(0).first, chooserMap.at(0).first);
 
     for(size_t pos = 1; pos < chooserMap.size(); pos++)
-        m_chooser.AddOption(chooserMap.at(pos).first, chooserMap.at(pos).first);
-
-    frc::SmartDashboard::PutData(chooserName, &m_chooser);
+        m_chooser.Add(chooserMap.at(pos).first, chooserMap.at(pos).first);
+    // m_chooser.PublishTunable(tunable_table);
 }
 
 /**
@@ -56,6 +62,7 @@ void dlib::Chooser::InitChooser(std::string chooserName, std::vector<std::pair<s
  */
 double dlib::Chooser::GetSelectedKey(std::string currentSelection)
 {
+    SCOPE_TRACE("Chooser::GetSelectedKey");
     for(size_t pos = 0; pos < chooserMap.size(); pos++)
     {
         std::pair<std::string, int> pairAtPos = chooserMap.at(pos);
@@ -71,6 +78,7 @@ double dlib::Chooser::GetSelectedKey(std::string currentSelection)
  */
 double dlib::Chooser::GetSelectedKey()
 {
+    SCOPE_TRACE("Chooser::GetSelectedKey");
     std::string currentSelection = m_chooser.GetSelected();
     return GetSelectedKey(currentSelection);
 }

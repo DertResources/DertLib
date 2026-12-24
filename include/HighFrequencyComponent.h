@@ -5,6 +5,7 @@
 
 // Local
 #include "../include/Component.h"
+#include "DertLib/include/DertlibDebugTracer.h"
 
 namespace dlib {
 
