@@ -27,7 +27,6 @@ struct SparkMaxMotorCreateInfo
     std::string displayName;
     bool isReversed = false;
     uint8_t smartCurrentLimit = 15;
-    double secondaryCurrentLimit = 15;
     double openLoopRampRate = 0.00000001;
     // Simulink Port Pointers
     double* dutyCycleCallback = nullptr;
@@ -49,11 +48,6 @@ struct SparkMaxMotorCreateInfo
 
     /** Modify Create Info @param _IN_smartCurrentLimit New smart current limit value @return Modified copy of create info*/
     SparkMaxMotorCreateInfo SetSmartCurrentLimit(uint8_t _IN_smartCurrentLimit);
-
-
-    /** Modify Create Info @param _IN_secondaryCurrentLimit New secondary current limit value @return Modified copy of create info*/
-    SparkMaxMotorCreateInfo SetSecondaryCurrentLimit(double _IN_secondaryCurrentLimit);
-
 
     /** Modify Create Info @param _IN_openLoopRampRate New open loop ramp rate value @return Modified copy of create info*/
     SparkMaxMotorCreateInfo SetOpenLoopRampRate(double _IN_openLoopRampRate);

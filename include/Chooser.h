@@ -36,29 +36,16 @@ public:
      */
     Chooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap, double* simulinkPointer);
 
-    /**
-     * Gets the current user selected option and returns the int that maps to that
-     */
-    double GetSelectedKey();
-
-    /**
-     * Gets the int that matches the input key
-     * @param currentSelection name of option in chooser, or the 'key'
-     * @return the mapped integer for the string key 'currentSelection'
-     * @warning the default value if the current selected is not found is -1
-     */
-    double GetSelectedKey(std::string currentSelection);
-
 private:
     /**
      * Setup chooser graphic in elastic
      * @param chooserName Title of chooser in Elastic
      * @param chooserMap  Map of options in the chooser, and the output int for each
      */
-    void InitChooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap);
+    void InitChooser(std::vector<std::pair<std::string, int>> chooserMap);
 
     /** WPILib Chooser Object */
-    wpi::tunables::Selectable<std::string> m_chooser;
+    wpi::tunables::Selectable<double> m_chooser;
     wpi::tunables::TunableTable tunable_table;
 
     /** The map of string keys and integer value pairs */

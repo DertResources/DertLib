@@ -10,7 +10,6 @@ dlib::SparkMaxMotor::SparkMaxMotor(SparkMaxMotorCreateInfo createInfo)
     config
         .Inverted(createInfo.isReversed)
         .SmartCurrentLimit(createInfo.smartCurrentLimit)
-        .SecondaryCurrentLimit(createInfo.secondaryCurrentLimit)
         .OpenLoopRampRate(createInfo.openLoopRampRate);
     sparkMax.Configure(config,
                        rev::ResetMode::kResetSafeParameters,
@@ -120,14 +119,7 @@ dlib::SparkMaxMotorCreateInfo dlib::SparkMaxMotorCreateInfo::SetSmartCurrentLimi
     return modifiedCreateInfo;
 }
 
-/** Modify Create Info @param __IN__secondaryCurrentLimit New secondary current limit value @return Modified copy of create info*/
-dlib::SparkMaxMotorCreateInfo dlib::SparkMaxMotorCreateInfo::SetSecondaryCurrentLimit(double __IN__secondaryCurrentLimit)
-{
-    SCOPE_TRACE("SparkMaxMotorCreateInfo::SetSecondaryCurrentLimit");
-    SparkMaxMotorCreateInfo modifiedCreateInfo = *this;
-    modifiedCreateInfo.secondaryCurrentLimit = __IN__secondaryCurrentLimit;
-    return modifiedCreateInfo;
-}
+
 
 /** Modify Create Info @param __IN__openLoopRampRate New open loop ramp rate value @return Modified copy of create info*/
 dlib::SparkMaxMotorCreateInfo dlib::SparkMaxMotorCreateInfo::SetOpenLoopRampRate(double __IN__openLoopRampRate)

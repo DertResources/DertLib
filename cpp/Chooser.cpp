@@ -9,7 +9,7 @@ dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::strin
 : tunable_table{chooserName + "/"}
 {
     SCOPE_TRACE("Chooser::Chooser");
-    InitChooser(chooserName, chooserMap);
+    InitChooser(chooserMap);
     tunable_table.Publish(chooserName, m_chooser);
 }
 
@@ -23,12 +23,12 @@ dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::strin
 : tunable_table{chooserName + "/"}
 {
     SCOPE_TRACE("Chooser::Chooser");
-    InitChooser(chooserName, chooserMap);
+    InitChooser(chooserMap);
     chooserSelectedKeyPointer = simulinkPointer;
 
     m_chooser.OnChange(
-        [&](std::string currentSelection){
-            *chooserSelectedKeyPointer = GetSelectedKey(currentSelection);
+        [&](std::string selectionName, double value) -> void {
+            *chooserSelectedKeyPointer = value;
         }
     );
     tunable_table.Publish(chooserName, m_chooser);
@@ -39,7 +39,7 @@ dlib::Chooser::Chooser(std::string chooserName, std::vector<std::pair<std::strin
  * @param chooserName Title of chooser in Elastic
  * @param chooserMap  Map of options in the chooser, and the output int for each
  */
-void dlib::Chooser::InitChooser(std::string chooserName, std::vector<std::pair<std::string, int>> chooserMap)
+void dlib::Chooser::InitChooser(std::vector<std::pair<std::string, int>> chooserMap)
 {
     SCOPE_TRACE("Chooser::InitChooser");
     this->chooserMap = chooserMap;
@@ -47,38 +47,9 @@ void dlib::Chooser::InitChooser(std::string chooserName, std::vector<std::pair<s
     if(chooserMap.size() == 0)
         throw std::runtime_error("Chooser Length must be greater than zero");
 
-    m_chooser.AddDefault(chooserMap.at(0).first, chooserMap.at(0).first);
+    m_chooser.AddDefault(chooserMap.at(0).first, chooserMap.at(0).second);
 
     for(size_t pos = 1; pos < chooserMap.size(); pos++)
-        m_chooser.Add(chooserMap.at(pos).first, chooserMap.at(pos).first);
+        m_chooser.Add(chooserMap.at(pos).first, chooserMap.at(pos).second);
     // m_chooser.PublishTunable(tunable_table);
-}
-
-/**
- * Gets the int that matches the input key
- * @param currentSelection name of option in chooser, or the 'key'
- * @return the mapped integer for the string key 'currentSelection'
- * @warning the default value if the current selected is not found is -1
- */
-double dlib::Chooser::GetSelectedKey(std::string currentSelection)
-{
-    SCOPE_TRACE("Chooser::GetSelectedKey");
-    for(size_t pos = 0; pos < chooserMap.size(); pos++)
-    {
-        std::pair<std::string, int> pairAtPos = chooserMap.at(pos);
-
-        if(pairAtPos.first == currentSelection)
-            return pairAtPos.second;
-    }
-    return -1;
-}
-
-/**
- * Gets the current user selected option and returns the int that maps to that
- */
-double dlib::Chooser::GetSelectedKey()
-{
-    SCOPE_TRACE("Chooser::GetSelectedKey");
-    std::string currentSelection = m_chooser.GetSelected();
-    return GetSelectedKey(currentSelection);
 }

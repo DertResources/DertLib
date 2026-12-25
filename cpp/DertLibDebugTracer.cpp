@@ -68,7 +68,7 @@
         #else
             WPILIB_ReportError(wpi::warn::Warning, "{}", message+errorMessage);
         #endif
-            // frc::ReportError(frc::err::Error, scopeStack.back()->GetFilename().c_str(), scopeStack.back()->GetLine(), "", "{}", message+errorMessage);
+            // wpi::ReportError(wpi::err::Error, scopeStack.back()->GetFilename().c_str(), scopeStack.back()->GetLine(), "", "{}", message+errorMessage);
 
             throw std::runtime_error(errorMessage);
         }

@@ -1,7 +1,9 @@
 #pragma once
 
 // Frc
-#include <wpi/smartdashboard/SmartDashboard.hpp>
+#include "wpi/telemetry/Telemetry.hpp"
+#include "wpi/tunables/Tunable.hpp"
+#include "wpi/tunables/Selectable.hpp"
 
 #include "DertLib/include/DertlibDebugTracer.h"
 
@@ -19,7 +21,7 @@ public:
     typename std::enable_if<std::is_arithmetic<T>::value>::type
     static DebugPrintNumber(std::string_view keyName, T value)
     {
-        wpi::SmartDashboard::PutString(keyName, std::to_string(value));
+        wpi::telemetry::Log(keyName, std::to_string(value));
     }
 
     template<typename T>
@@ -30,7 +32,7 @@ public:
         for(T element : vector)
             newVec.push_back(std::to_string(element));
 
-        wpi::SmartDashboard::PutStringArray(keyName, std::span<const std::string>(newVec.data(), newVec.size()));
+        wpi::telemetry::LogArray(keyName, std::span<const std::string>(newVec.data(), newVec.size()));
     }
 };
 
